@@ -4,6 +4,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
 import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 export const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -13,11 +14,30 @@ export const ContactSection = () => {
     need: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Here you would typically send the form data to your backend
-    toast.success("Demande envoyée avec succès! Nous vous contacterons bientôt.");
-    setFormData({ name: "", email: "", sector: "", need: "" });
+    setIsSubmitting(true);
+
+    try {
+      const { error } = await supabase.functions.invoke("send-audit-request", {
+        body: formData,
+      });
+
+      if (error) {
+        console.error("Error sending audit request:", error);
+        toast.error("Une erreur est survenue. Veuillez réessayer.");
+      } else {
+        toast.success("Demande envoyée avec succès! Nous vous contacterons bientôt.");
+        setFormData({ name: "", email: "", sector: "", need: "" });
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      toast.error("Une erreur est survenue. Veuillez réessayer.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -95,8 +115,9 @@ export const ContactSection = () => {
                   type="submit"
                   size="lg"
                   className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
+                  disabled={isSubmitting}
                 >
-                  Demander un audit gratuit
+                  {isSubmitting ? "Envoi en cours..." : "Demander un audit gratuit"}
                 </Button>
                 <Button
                   type="button"

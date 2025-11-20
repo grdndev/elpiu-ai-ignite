@@ -24,7 +24,7 @@ export const Footer = () => {
                 className="flex items-center gap-2 hover:text-primary transition-colors"
               >
                 <Mail className="w-4 h-4" />
-                contact@elpiu.re
+                contact@elpiu.ai
               </a>
             </div>
           </div>

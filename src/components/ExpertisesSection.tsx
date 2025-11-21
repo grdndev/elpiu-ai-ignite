@@ -31,7 +31,7 @@ const expertises = [
 
 export const ExpertisesSection = () => {
   return (
-    <section className="py-24 px-4 bg-muted/30">
+    <section id="expertises" className="py-24 px-4 bg-muted/30">
       <div className="container mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-16 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">

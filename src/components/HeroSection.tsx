@@ -48,6 +48,7 @@ export const HeroSection = () => {
               size="lg" 
               variant="outline"
               className="px-8 py-6 text-lg rounded-xl border-2 border-primary/20 hover:border-primary/40 hover:bg-primary/5"
+              onClick={() => document.getElementById('expertises')?.scrollIntoView({ behavior: 'smooth' })}
             >
               Découvrir nos offres
             </Button>

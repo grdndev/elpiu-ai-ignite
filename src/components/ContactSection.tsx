@@ -29,7 +29,9 @@ export const ContactSection = () => {
         console.error("Error sending audit request:", error);
         toast.error("Une erreur est survenue. Veuillez réessayer.");
       } else {
-        toast.success("Demande envoyée avec succès! Nous vous contacterons bientôt.");
+        toast.success(
+          "Demande envoyée avec succès! Nous vous contacterons bientôt."
+        );
         setFormData({ name: "", email: "", sector: "", need: "" });
       }
     } catch (error) {
@@ -41,15 +43,20 @@ export const ContactSection = () => {
   };
 
   return (
-    <section className="py-24 px-4 bg-gradient-to-br from-primary/5 via-background to-background">
+    <section
+      id="contact"
+      className="py-24 px-4 bg-gradient-to-br from-primary/5 via-background to-background"
+    >
       <div className="container mx-auto max-w-4xl">
         <Card className="border-primary/20 shadow-xl">
           <CardHeader className="text-center space-y-4 pb-8">
             <CardTitle className="text-4xl md:text-5xl font-bold">
-              Vous voulez <span className="text-primary">automatiser</span> votre business ?
+              Vous voulez <span className="text-primary">automatiser</span>{" "}
+              votre business ?
             </CardTitle>
             <p className="text-xl text-muted-foreground">
-              Parlons-en. Remplissez ce formulaire ou prenez directement rendez-vous.
+              Parlons-en. Remplissez ce formulaire ou prenez directement
+              rendez-vous.
             </p>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -63,7 +70,9 @@ export const ContactSection = () => {
                     id="name"
                     placeholder="Jean Dupont"
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
                     required
                     className="border-primary/20 focus:border-primary"
                   />
@@ -77,7 +86,9 @@ export const ContactSection = () => {
                     type="email"
                     placeholder="jean@entreprise.com"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
                     required
                     className="border-primary/20 focus:border-primary"
                   />
@@ -91,7 +102,9 @@ export const ContactSection = () => {
                   id="sector"
                   placeholder="E-commerce, Santé, Finance..."
                   value={formData.sector}
-                  onChange={(e) => setFormData({ ...formData, sector: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, sector: e.target.value })
+                  }
                   required
                   className="border-primary/20 focus:border-primary"
                 />
@@ -104,27 +117,33 @@ export const ContactSection = () => {
                   id="need"
                   placeholder="Je souhaite automatiser..."
                   value={formData.need}
-                  onChange={(e) => setFormData({ ...formData, need: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, need: e.target.value })
+                  }
                   required
                   rows={4}
                   className="border-primary/20 focus:border-primary"
                 />
               </div>
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <Button 
+                <Button
                   type="submit"
                   size="lg"
                   className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
                   disabled={isSubmitting}
                 >
-                  {isSubmitting ? "Envoi en cours..." : "Demander un audit gratuit"}
+                  {isSubmitting
+                    ? "Envoi en cours..."
+                    : "Demander un audit gratuit"}
                 </Button>
                 <Button
                   type="button"
                   size="lg"
                   variant="outline"
                   className="flex-1 border-2 border-primary/20 hover:border-primary/40"
-                  onClick={() => window.open('https://calendly.com/elpiu-ai/30min', '_blank')}
+                  onClick={() =>
+                    window.open("https://calendly.com/elpiu-ai/30min", "_blank")
+                  }
                 >
                   Prendre rendez-vous
                 </Button>

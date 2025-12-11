@@ -1,31 +1,42 @@
 import { Bot, Workflow, Brain, Database, Eye } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 const expertises = [
   {
     icon: Bot,
     title: "Agents IA intelligents",
-    description: "Chatbots, assistants vocaux, agents réceptionnistes autonomes pour optimiser vos interactions clients 24/7.",
+    description:
+      "Chatbots, assistants vocaux, agents réceptionnistes autonomes pour optimiser vos interactions clients 24/7.",
   },
   {
     icon: Workflow,
     title: "Automatisations métiers",
-    description: "Intégrations avec n8n, Make, Zapier et APIs pour automatiser vos processus et gagner un temps précieux.",
+    description:
+      "Intégrations avec n8n, Make, Zapier et APIs pour automatiser vos processus et gagner un temps précieux.",
   },
   {
     icon: Brain,
     title: "Data Science & ML",
-    description: "Analyse prédictive, segmentation clients et modèles de machine learning pour des décisions data-driven.",
+    description:
+      "Analyse prédictive, segmentation clients et modèles de machine learning pour des décisions data-driven.",
   },
   {
     icon: Database,
     title: "Big Data",
-    description: "Architecture, traitement massif de données et visualisation pour exploiter tout le potentiel de vos données.",
+    description:
+      "Architecture, traitement massif de données et visualisation pour exploiter tout le potentiel de vos données.",
   },
   {
     icon: Eye,
     title: "Technologies immersives",
-    description: "Hologrammes, avatars 3D et interfaces avec IA visuelle pour des expériences utilisateur innovantes.",
+    description:
+      "Hologrammes, avatars 3D et interfaces avec IA visuelle pour des expériences utilisateur innovantes.",
   },
 ];
 
@@ -44,8 +55,8 @@ export const ExpertisesSection = () => {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {expertises.map((expertise, index) => (
-            <Card 
-              key={index} 
+            <Card
+              key={index}
               className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-border/50 hover:border-primary/30 animate-fade-in"
               style={{ animationDelay: `${index * 100}ms` }}
             >

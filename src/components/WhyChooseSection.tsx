@@ -9,12 +9,23 @@ const benefits = [
 
 export const WhyChooseSection = () => {
   return (
-    <section className="py-24 px-4 bg-gradient-to-br from-primary/5 via-background to-accent/5">
+    <section
+      id="whychoose"
+      className="py-24 px-4 bg-gradient-to-br from-primary/5 via-background to-accent/5"
+    >
       <div className="container mx-auto max-w-4xl">
         <div className="text-center mb-12 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Pourquoi <span className="text-primary">ELPIU</span> ?
+            <span className="text-primary">ELPIU</span> : qui nous sommes et
+            pourquoi nous choisir
           </h2>
+          <p className="text-xl text-muted-foreground">
+            ELPIU est l’agence IA dédiée aux entreprises de La Réunion. Nous
+            créons des agents intelligents, avatars IA et automatisations
+            sur-mesure pour faire gagner du temps et améliorer la performance
+            des entreprises locales.
+          </p>{" "}
+          <br></br>
           <p className="text-xl text-muted-foreground">
             L'excellence au service de votre transformation digitale
           </p>
@@ -22,7 +33,7 @@ export const WhyChooseSection = () => {
 
         <div className="grid sm:grid-cols-2 gap-6">
           {benefits.map((benefit, index) => (
-            <div 
+            <div
               key={index}
               className="flex items-start gap-4 p-6 rounded-xl bg-card border border-border/50 hover:border-primary/30 hover:shadow-lg transition-all duration-300 animate-fade-in"
               style={{ animationDelay: `${index * 100}ms` }}
